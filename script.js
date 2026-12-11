@@ -77,10 +77,11 @@ function generateFjord() {
   const w = canvas.width;
   const horizon = canvas.height * 0.78;
 
+  stars = [];
   for (let i = 0; i < 150; i++) {
     stars.push({
       x: Math.random() * w,
-      y: Math.random * horizon * 0.85,
+      y: Math.random() * horizon * 0.85,
       size: Math.random() * 1.8 + 0.3,
       blynk: Math.random() * Math.PI * 2,
     });
@@ -192,7 +193,7 @@ function drawAurora(horizon, isReflection = false) {
     }
     ctx.closePath();
 
-    const grad = ctx.createRadialGradient(
+    const grad = ctx.createLinearGradient(
       0,
       isReflection ? horizon : horizon * 0.1,
       0,
@@ -222,4 +223,56 @@ function drawAurora(horizon, isReflection = false) {
     ctx.fillRect(0, 0, canvas.width, horizon);
   }
   ctx.restore();
+}
+
+function drawMountainLayer(points, horizon, colorTop, colorBottom) {
+    ctx.save();
+    const grad = ctx.createLinearGradient(0, horizon - canvas.height * 0.45, 0, horizon);
+    grad.addColorStop(0, colorTop);
+    grad.addColorStop(1, colorBottom);
+
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(0, horizon);
+    points.forEach((p) => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(canvas.width, horizon);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+}
+
+function drawRunes(horizon) {
+    const input = textInput.value.trim();
+    const runeText = textToRunes(input);
+    if (!runeText) return;
+
+    ctx.save();
+    ctx.textAlign = "center";
+    const letters = runeText.split("");
+    const charWidth = Math.min(44, (canvas.width * 0.8) / letters.length);
+    const startX = canvas.width / 2 - ((letters.length - 1) * charWidth) / 2;
+
+    letters.forEach((rune, i) => {
+        const x = startX + i * charWidth;
+        const floatY = Math.sin(time * 2.5 + i * 0.6) * 8;
+        const dx = x - cursorX;
+        const dy = horizon * 0.34 - cursorY;
+        const dist = Math.hypot(dx, dy);
+        const cursorBoost = Math.max(0, 1 - dist / 240);
+
+        const y = horizon * 0.34 + floatY - cursorBoost * 28;
+        const size = 40 + Math.sin(time * 3 + i) * 3 + cursorBoost * 15;
+
+        ctx.font = `bold ${Math.round(size)}px serif`;
+        ctx.shadowColor = cursorBoost > 0.2 ? "#c084fc" : "#10b981";
+        ctx.shadowBlur = 18 + cursorBoost * 28;
+        ctx.fillStyle = `rgba(200, 250, 229, ${0.88 + cursorBoost * 0.12})`;
+        ctx.fillText(rune, x, y);
+    });
+
+    ctx.font = "14px sans-serif";
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "rgba(148, 163, 184, 0.75)";
+    ctx.fillText(`"${input}"`, canvas.width / 2, horizon * 0.34 + 44);
+    ctx.restore();
 }
