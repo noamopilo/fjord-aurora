@@ -3,9 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aurora Boreal</title>
+    <link rel="stylesheet" href="style.css">
+    <title>Aurora Runes</title>
 </head>
 <body>
-    
+    <div id="intro-screen" class="screen">
+        <h1>Welcome</h1>
+        <button id="start-btn">Start adventure</button>
+    </div>
+
+    <div id="app-screen" class="screen hidden">
+        <canvas id="aurora-canvas"></canvas>
+
+        <div class="ui-balk">
+            <input type="text" id="text-input" placeholder="Type your message..." maxlength="28">
+            <button id="new-fjord-btn">New Fjord</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
