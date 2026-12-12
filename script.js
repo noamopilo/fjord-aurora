@@ -55,8 +55,14 @@ let goalCursorY = window.innerHeight * 0.35;
 let cursorX = goalCursorX;
 let cursorY = goalCursorY;
 let cursorSpeed = 0;
+let isFollowingCursor = true;
+
+canvas.addEventListener("click", () => {
+  isFollowingCursor = !isFollowingCursor;
+});
 
 window.addEventListener("mousemove", (e) => {
+  if (!isFollowingCursor) return;
   cursorSpeed = Math.min(
     45,
     Math.hypot(e.clientX - goalCursorX, e.clientY - goalCursorY),
@@ -87,9 +93,9 @@ function generateFjord() {
     });
   }
 
-  farMountains = makeMountains(w, horizon, canvas.height * 0.48, 0.35, 0.5);
-  midMountains = makeMountains(w, horizon, canvas.height * 0.42, 0.55, 0.48);
-  closeMountains = makeMountains(w, horizon, canvas.height * 0.36, 0.75, 0.53);
+  farMountains = makeMountains(w, horizon, canvas.height * 0.53, 0.35, 0.5);
+  midMountains = makeMountains(w, horizon, canvas.height * 0.47, 0.55, 0.48);
+  closeMountains = makeMountains(w, horizon, canvas.height * 0.39, 0.75, 0.53);
 }
 
 function makeMountains(width, horizon, maxHeight, roughness, fjordPosition) {
@@ -102,7 +108,7 @@ function makeMountains(width, horizon, maxHeight, roughness, fjordPosition) {
     const x = t * width;
 
     const distanceToFjord = Math.abs(t - fjordPosition) * 2;
-    const fjordProfile = Math.pow(Math.min(1.2, distanceToFjord), 1.6);
+    const fjordProfile = 0.2 + Math.pow(Math.min(1.2, distanceToFjord), 1.4);
 
     noiseLevel += 0.28;
     const tops =
@@ -226,53 +232,135 @@ function drawAurora(horizon, isReflection = false) {
 }
 
 function drawMountainLayer(points, horizon, colorTop, colorBottom) {
-    ctx.save();
-    const grad = ctx.createLinearGradient(0, horizon - canvas.height * 0.45, 0, horizon);
-    grad.addColorStop(0, colorTop);
-    grad.addColorStop(1, colorBottom);
+  ctx.save();
+  const grad = ctx.createLinearGradient(
+    0,
+    horizon - canvas.height * 0.45,
+    0,
+    horizon,
+  );
+  grad.addColorStop(0, colorTop);
+  grad.addColorStop(1, colorBottom);
 
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(0, horizon);
-    points.forEach((p) => ctx.lineTo(p.x, p.y));
-    ctx.lineTo(canvas.width, horizon);
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(0, horizon);
+  points.forEach((p) => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(canvas.width, horizon);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
 }
 
 function drawRunes(horizon) {
-    const input = textInput.value.trim();
-    const runeText = textToRunes(input);
-    if (!runeText) return;
+  const input = textInput.value.trim();
+  const runeText = textToRunes(input);
+  if (!runeText) return;
 
-    ctx.save();
-    ctx.textAlign = "center";
-    const letters = runeText.split("");
-    const charWidth = Math.min(44, (canvas.width * 0.8) / letters.length);
-    const startX = canvas.width / 2 - ((letters.length - 1) * charWidth) / 2;
+  ctx.save();
+  ctx.textAlign = "center";
+  const letters = runeText.split("");
+  const charWidth = Math.min(44, (canvas.width * 0.8) / letters.length);
+  const startX = canvas.width / 2 - ((letters.length - 1) * charWidth) / 2;
 
-    letters.forEach((rune, i) => {
-        const x = startX + i * charWidth;
-        const floatY = Math.sin(time * 2.5 + i * 0.6) * 8;
-        const dx = x - cursorX;
-        const dy = horizon * 0.34 - cursorY;
-        const dist = Math.hypot(dx, dy);
-        const cursorBoost = Math.max(0, 1 - dist / 240);
+  letters.forEach((rune, i) => {
+    const x = startX + i * charWidth;
+    const floatY = Math.sin(time * 2.5 + i * 0.6) * 8;
+    const dx = x - cursorX;
+    const dy = horizon * 0.34 - cursorY;
+    const dist = Math.hypot(dx, dy);
+    const cursorBoost = Math.max(0, 1 - dist / 240);
 
-        const y = horizon * 0.34 + floatY - cursorBoost * 28;
-        const size = 40 + Math.sin(time * 3 + i) * 3 + cursorBoost * 15;
+    const y = horizon * 0.34 + floatY - cursorBoost * 28;
+    const size = 40 + Math.sin(time * 3 + i) * 3 + cursorBoost * 15;
 
-        ctx.font = `bold ${Math.round(size)}px serif`;
-        ctx.shadowColor = cursorBoost > 0.2 ? "#c084fc" : "#10b981";
-        ctx.shadowBlur = 18 + cursorBoost * 28;
-        ctx.fillStyle = `rgba(200, 250, 229, ${0.88 + cursorBoost * 0.12})`;
-        ctx.fillText(rune, x, y);
+    ctx.font = `bold ${Math.round(size)}px serif`;
+    ctx.shadowColor = cursorBoost > 0.2 ? "#c084fc" : "#10b981";
+    ctx.shadowBlur = 18 + cursorBoost * 28;
+    ctx.fillStyle = `rgba(200, 250, 229, ${0.88 + cursorBoost * 0.12})`;
+    ctx.fillText(rune, x, y);
+  });
+
+  ctx.font = "14px sans-serif";
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "rgba(97, 103, 110, 0.75)";
+  ctx.fillText(`"${input}"`, canvas.width / 2, horizon * 0.34 + 44);
+  ctx.restore();
+}
+
+function initAll() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  generateFjord();
+
+  function animate() {
+    time += 0.018;
+    cursorX += (goalCursorX - cursorX) * 0.08;
+    cursorY += (goalCursorY - cursorY) * 0.08;
+    cursorSpeed *= 0.92;
+
+    const horizon = canvas.height * 0.78;
+
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+    skyGrad.addColorStop(0, "#02040a");
+    skyGrad.addColorStop(0.5, "#071529");
+    skyGrad.addColorStop(1, "#0e2942");
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, canvas.width, horizon);
+
+    stars.forEach((s) => {
+      const brightness = 0.4 + Math.sin(time * 2 + s.blynk) * 0.4;
+      ctx.fillStyle = `rgba(255, 255, 255, ${brightness})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fill();
     });
 
-    ctx.font = "14px sans-serif";
-    ctx.shadowBlur = 0;
-    ctx.fillStyle = "rgba(148, 163, 184, 0.75)";
-    ctx.fillText(`"${input}"`, canvas.width / 2, horizon * 0.34 + 44);
+    drawAurora(horizon, false);
+
+    drawMountainLayer(farMountains, horizon, "#0d2238", "#071322");
+    drawMountainLayer(midMountains, horizon, "#071322", "#030912");
+    drawMountainLayer(closeMountains, horizon, "#030811", "#010308");
+
+    const waterGrad = ctx.createLinearGradient(0, horizon, 0, canvas.height);
+    waterGrad.addColorStop(0, "#040e1c");
+    waterGrad.addColorStop(1, "#010206");
+    ctx.fillStyle = waterGrad;
+    ctx.fillRect(0, horizon, canvas.width, canvas.height - horizon);
+
+    ctx.save();
+    ctx.filter = "blur(12px)";
+    const mist = ctx.createLinearGradient(0, horizon - 70, 0, horizon + 25);
+    mist.addColorStop(0, "rgba(14, 41, 66, 0)");
+    mist.addColorStop(0.65, "rgba(16, 185, 129, 0.14)");
+    mist.addColorStop(1, "rgba(4, 14, 28, 0)");
+    ctx.fillStyle = mist;
+    ctx.fillRect(-20, horizon - 70, canvas.width + 40, 95);
     ctx.restore();
+
+    drawAurora(horizon, true);
+
+    ctx.save();
+    for (let y = horizon + 4; y < canvas.height; y += 7) {
+      const depth = (y - horizon) / (canvas.height - horizon);
+      const waveOffset = Math.sin(y * 0.25 + time * 2.5) * (12 * depth);
+
+      ctx.strokeStyle = `rgba(110, 231, 183, ${0.03 + depth * 0.05})`;
+      ctx.lineWidth = 0.3 + depth * 1;
+
+      ctx.beginPath();
+      for (let x = 0; x < canvas.width; x += 90) {
+        const startX = x + waveOffset + Math.sin(y + x) * 20;
+        const rippleLength = 35 + depth * 45;
+        ctx.moveTo(startX, y);
+        ctx.lineTo(startX + rippleLength, y);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    drawRunes(horizon);
+    requestAnimationFrame(animate);
+  }
+  animate();
 }
