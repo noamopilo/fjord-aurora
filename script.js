@@ -364,3 +364,15 @@ function initAll() {
   }
   animate();
 }
+
+document.querySelectorAll(".fact").forEach((box) => {
+  const facts = box.getAttribute("data-facts").split("|");
+  const textElement = box.querySelector(".fact-text");
+  const btn = box.querySelector(".next-fact-btn");
+  let index = 0;
+
+  btn.addEventListener("click", () => {
+    index = (index - 1) % facts.length;
+    textElement.textContent = facts[index];
+  });
+});

@@ -1,25 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
     <title>Aurora Runes</title>
-</head>
-<body>
+  </head>
+  <body>
     <div id="intro-screen" class="screen">
+      <header id="header">
+        <div class="circle">
+          <span>ᚠ</span>
+        </div>
+        <hr />
         <h1>Aurora Runes</h1>
-        <button id="start-btn">Start adventure</button>
+        <p>
+          Experience the magic of the norwegian northern lights <br /><i>
+            and send secret messages in acient runes.
+          </i>
+        </p>
+        <button id="start-btn">Start Journey</button>
+        <div class="facts">
+          <details>
+            <summary>Northern Lights (Aurora Borealis)</summary>
+            <div class="fact-layout">
+              <div
+                class="fact"
+                data-facts="The northern light is created by Oxygen that usually creates green light and nitrogen that creates blue, purple or pink light. |Other planets like Jupiter, Saturn, Uranus and Neptune also have auroras. |They hapen all day but you just cant see them in bright daylight."
+              >
+                <p class="fact-text">
+                  The northern light is created by Oxygen that usually creates
+                  green light and nitrogen that creates blue, purple or pink
+                  light.
+                </p>
+                <button type="button" class="next-fact-btn">➔</button>
+              </div>
+              <img src="aurora.jpg" alt="Northern Lights" />
+            </div>
+          </details>
+
+          <details>
+            <summary>Old Viking Runes</summary>
+            <div class="fact-layout">
+              <div
+                class="fact"
+                data-facts="There are 24 characters Elder Futhark and 16 characters Younger
+              Futhark. And every rune had a name tied to an everyday object,
+              natural force or concept. |Carvers used sharp, angular strokes with vertical and diagonal
+              lines because carving curves into wood, stone or bones was very
+              tough. |The runes were still used long after the viking age."
+              >
+                <p class="fact-text">
+                  There are 24 characters Elder Futhark and 16 characters
+                  Younger Futhark. And every rune had a name tied to an everyday
+                  object, natural force or concept.
+                </p>
+                <button type="button" class="next-fact-btn">➔</button>
+              </div>
+              <img src="rune.jpg" alt="Rune alphabet" />
+            </div>
+          </details>
+
+          <details>
+            <summary>Norwegian Fjords</summary>
+            <div class="fact-layout">
+              <div
+                class="fact"
+                data-facts="The word fjord comes from the Old Norse word fjǫrðr, wich refers
+              to a narrow sea inlet and a place where people pass trough. |It are deep valleys carved by glaciers whit calm water. |The Sognefjord is Norway's longest and deepest fjord, stretching
+              about 205 km inland and up to 1303-1308 meters deep."
+              >
+                <p class="fact-text">
+                  The word fjord comes from the Old Norse word fjǫrðr, wich
+                  refers to a narrow sea inlet and a place where people pass
+                  trough.
+                </p>
+                <button type="button" class="next-fact-btn">➔</button>
+              </div>
+              <img src="fjord.jpg" alt="Norwegian Fjord" />
+            </div>
+          </details>
+        </div>
+      </header>
     </div>
 
     <div id="app-screen" class="screen hidden">
-        <canvas id="aurora-canvas"></canvas>
+      <canvas id="aurora-canvas"></canvas>
 
-        <div class="ui-balk">
-            <input type="text" id="text-input" placeholder="Type your message..." maxlength="28">
-        </div>
-        <button id="new-fjord-btn">Generate New Fjord</button>
+      <div class="ui-balk">
+        <input
+          type="text"
+          id="text-input"
+          placeholder="Type your message..."
+          maxlength="28"
+        />
+      </div>
+      <button id="new-fjord-btn">Generate New Fjord</button>
     </div>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
