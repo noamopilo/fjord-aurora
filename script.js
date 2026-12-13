@@ -472,15 +472,19 @@ const bgAudio = document.getElementById("bg-audio");
 const muteBtn = document.getElementById("mute-btn");
 const muteIcon = document.getElementById("mute-icon");
 
-muteIcon.src = "volume-mute.svg"
+muteIcon.src = "volume-mute.svg";
 
-window.addEventListener("click", (e) => {
-  if (e.target === muteBtn || muteBtn.contains(e.target)) return;
-  if (bgAudio.paused) {
-    bgAudio.play();
-    muteIcon.src = "volume.svg";
-  }
-}, { once: true });
+window.addEventListener(
+  "click",
+  (e) => {
+    if (e.target === muteBtn || muteBtn.contains(e.target)) return;
+    if (bgAudio.paused) {
+      bgAudio.play();
+      muteIcon.src = "volume.svg";
+    }
+  },
+  { once: true },
+);
 
 muteBtn.addEventListener("click", () => {
   if (bgAudio.paused) {
@@ -500,7 +504,6 @@ shareBtn.addEventListener("click", () => {
   navigator.clipboard.writeText(url);
 });
 
-
 window.addEventListener("load", () => {
   const params = new URLSearchParams(window.location.search);
   const sharedMsg = params.get("msg");
@@ -512,3 +515,33 @@ window.addEventListener("load", () => {
     }, 100);
   }
 });
+
+const saveBtn = document.getElementById("save-btn");
+
+saveBtn.addEventListener("click", () => {
+  const link = document.createElement("a");
+  link.download = "aurora-fjord.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+});
+
+const weatherElement = document.getElementById("weather");
+
+async function loadWeather() {
+  try {
+    const url =
+      "https://api.open-meteo.com/v1/forecast?latitude=69.65&longitude=18.96&current=temperature_2m,cloud_cover,is_day";
+    const res = await fetch(url);
+    const data = await res.json();
+    const temp = Math.round(data.current.temperature_2m);
+    const dark = data.current.is_day === 0;
+    const clear = data.current.cloud_cover < 50;
+
+    weatherElement.textContent = `Tromsø ${temp}°C · Aurora ${dark && clear ? "visible" : "not visible"}`;
+  } catch {
+    weatherElement.textContent = "";
+  }
+}
+
+loadWeather();
+setInterval(loadWeather, 10 * 60 * 1000);

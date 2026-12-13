@@ -451,3 +451,16 @@ body {
 .info-wrap:hover .tooltip {
   display: block;
 }
+
+#weather {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  z-index: 30;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}

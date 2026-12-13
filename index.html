@@ -15,9 +15,10 @@
   <body>
     <audio id="bg-audio" loop src="bg-sound.mp3"></audio>
     <button id="mute-btn">
-      <img id="mute-icon" src="volume-mute.svg" alt="Mute">
+      <img id="mute-icon" src="volume-mute.svg" alt="Mute" />
     </button>
     <div id="intro-screen" class="screen">
+      <div id="weather"></div>
       <video autoplay muted loop playsinline id="bg-video">
         <source src="aurora-bg.mp4" type="video/mp4" />
       </video>
@@ -37,6 +38,7 @@
         <br />
         <button id="start-btn">Start Journey</button>
         <hr />
+        <h3>Facts:</h3>
         <br />
         <nav class="nav">
           <ul>
@@ -119,26 +121,28 @@
       <canvas id="aurora-canvas"></canvas>
 
       <div class="ui-balk">
+        <button id="save-btn">Save Image ⛶</button>
         <input
           type="text"
           id="text-input"
           placeholder="Type your message..."
           maxlength="28"
-        /> <button id="share-btn">🔗</button>
+        />
+        <button id="share-btn">🔗</button>
         <div class="info-wrap">
           <span class="info-icon">ⓘ</span>
-          <span class="tooltip">Copy a link with your runes to send to a friend.</span>
+          <span class="tooltip"
+            >Copy a link with your runes to send to a friend.</span
+          >
         </div>
       </div>
       <button id="back-btn">🏠︎</button>
-      <button id="new-fjord-btn">Generate New Fjord</button>
+      <button id="new-fjord-btn">Generate New Mountains</button>
       <div id="color-slider">
         <div id="slider-thumb"></div>
       </div>
     </div>
-    <footer id="credits">
-      © 2026 Aurora Runes · Noé Ballieu
-    </footer>
+    <footer id="credits">© 2026 Aurora Runes · Noé Ballieu</footer>
     <script src="script.js"></script>
   </body>
 </html>
