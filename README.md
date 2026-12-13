@@ -1,5 +1,7 @@
 [![Static Badge](https://img.shields.io/badge/github-repo-blue?logo=github)](https://github.com/noamopilo/fjord-aurora) [![Open](https://img.shields.io/badge/open-Aurora_Fjord-brightgreen?logo=html5&logoColor=white)](https://noamopilo.github.io/fjord-aurora)
 
+# **Disclamer: This only works on laptop/pc**
+
 # **Aurora Fjord (and runes)**
 
 A cool website with facts about the Northern Light, Old Viking Runes and Fjords. The is also live temperature from Tromsø and if aurora's are visible or not. There is a page with an interactive Aurora and runes translator. You can save your aurora/runes as an image or copy an URL to share (If you open the URL your message will be vissible). You can also change the color from blue to green. And there is background music.
