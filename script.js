@@ -372,7 +372,7 @@ document.querySelectorAll(".fact").forEach((box) => {
   let index = 0;
 
   btn.addEventListener("click", () => {
-    index = (index - 1) % facts.length;
+    index = (index + 1) % facts.length;
     textElement.textContent = facts[index];
   });
 });
