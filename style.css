@@ -464,3 +464,31 @@ body {
   color: rgba(255, 255, 255, 0.8);
   pointer-events: none;
 }
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #02040a;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.7s ease,
+    visibility 0.7s;
+}
+
+#loader.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#loader span {
+  font-size: 4rem;
+  color: #6ee7b7;
+  text-shadow: 0 0 30px #10b981;
+}

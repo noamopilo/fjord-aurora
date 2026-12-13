@@ -1,4 +1,4 @@
-[![Static Badge](https://img.shields.io/badge/github-repo-blue?logo=github)](https://github.com/noamopilo/aurora-fjord) [![Open](https://img.shields.io/badge/open-Aurora_Fjord-brightgreen?logo=html5&logoColor=white)](https://noamopilo.github.io/aurora-fjord)
+[![Static Badge](https://img.shields.io/badge/github-repo-blue?logo=github)](https://github.com/noamopilo/fjord-aurora) [![Open](https://img.shields.io/badge/open-Aurora_Fjord-brightgreen?logo=html5&logoColor=white)](https://noamopilo.github.io/fjord-aurora)
 
 # **Aurora Fjord (and runes)**
 
@@ -41,7 +41,7 @@ You can also save your Northern Light and Runes (without buttons) as an image by
 
 Enjoy playing with the Northern Light!
 
-[OPEN IT](https://noamopilo.github.io/aurora-fjord)
+[OPEN IT](https://noamopilo.github.io/fjord-aurora)
 
 ---
 

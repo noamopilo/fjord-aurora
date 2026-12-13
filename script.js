@@ -10,16 +10,23 @@ let isStarted = false;
 let animationId = null;
 const bgVideo = document.getElementById("bg-video");
 
-startBtn.addEventListener("click", () => {
-  introScreen.classList.add("hidden");
-  appScreen.classList.remove("hidden");
-  if (bgVideo) bgVideo.pause();
+const loader = document.getElementById("loader");
 
-  if (!isStarted) {
-    initAll();
-    isStarted = true;
-  }
-  startAnimation();
+startBtn.addEventListener("click", () => {
+  loader.classList.add("show");
+
+  setTimeout(() => {
+    introScreen.classList.add("hidden");
+    appScreen.classList.remove("hidden");
+    bgVideo.pause();
+
+    if (!isStarted) {
+      initAll();
+      isStarted = true;
+    }
+    startAnimation();
+    loader.classList.remove("show");
+  }, 700);
 });
 
 const runesMap = {
@@ -432,11 +439,16 @@ document.querySelectorAll(".fact").forEach((box) => {
 const backBtn = document.getElementById("back-btn");
 
 backBtn.addEventListener("click", () => {
-  stopAnimation();
-  appScreen.classList.add("hidden");
-  introScreen.classList.remove("hidden");
-  if (bgVideo) bgVideo.play();
-  startBtn.textContent = "Continue Journey";
+  loader.classList.add("show");
+
+  setTimeout(() => {
+    stopAnimation();
+    appScreen.classList.add("hidden");
+    introScreen.classList.remove("hidden");
+    bgVideo.play();
+    startBtn.textContent = "Continue Journey";
+    loader.classList.remove("show");
+  }, 700);
 });
 
 document.addEventListener("visibilitychange", () => {
@@ -545,3 +557,7 @@ async function loadWeather() {
 
 loadWeather();
 setInterval(loadWeather, 10 * 60 * 1000);
+
+window.addEventListener("load", () => {
+  setTimeout(() => loader.classList.remove("show"), 1500);
+});
