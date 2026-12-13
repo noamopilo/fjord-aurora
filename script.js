@@ -509,11 +509,15 @@ muteBtn.addEventListener("click", () => {
 });
 
 const shareBtn = document.getElementById("share-btn");
+const copied = document.getElementById("copied");
 
 shareBtn.addEventListener("click", () => {
   const msg = textInput.value.trim();
   const url = `${window.location.origin}${window.location.pathname}?msg=${encodeURIComponent(msg)}`;
   navigator.clipboard.writeText(url);
+
+  copied.classList.add("show");
+  setTimeout(() => copied.classList.remove("show"), 1500);
 });
 
 window.addEventListener("load", () => {
@@ -560,4 +564,8 @@ setInterval(loadWeather, 10 * 60 * 1000);
 
 window.addEventListener("load", () => {
   setTimeout(() => loader.classList.remove("show"), 1500);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") window.location.hash = "#";
 });

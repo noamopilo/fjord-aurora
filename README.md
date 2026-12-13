@@ -23,7 +23,7 @@ A cool website with facts about the Northern Light, Old Viking Runes and Fjords.
 
 ## How to use?
 
-You can see the facts by clicking on the buttons.
+You can see the facts by clicking on the buttons "Northern Lights", "Old Viking Runes" and "Fjords".
 
 To start the experience click "Start Journey".
 

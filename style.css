@@ -9,6 +9,7 @@ body {
   background: #02040a;
   color: white;
   overflow: hidden;
+  user-select: none;
 }
 
 .screen {
@@ -218,11 +219,17 @@ hr {
 }
 
 .modal {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s;
   position: fixed;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -45%);
   width: 90%;
   max-width: 620px;
   background: rgba(8, 24, 19, 0.733);
@@ -236,19 +243,10 @@ hr {
 }
 
 .modal:target {
-  display: block;
-  animation: fadeIn 0.25s ease;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -45%);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
-  }
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
 }
 
 .modal h2 {
@@ -491,4 +489,24 @@ body {
   font-size: 4rem;
   color: #6ee7b7;
   text-shadow: 0 0 30px #10b981;
+}
+
+#copied {
+  position: fixed;
+  bottom: 110px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  padding: 8px 18px;
+  border-radius: 25px;
+  background: rgba(10, 15, 28, 0.88);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  color: #a7f3d0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3 ease;
+}
+
+#copied.show {
+  opacity: 1;
 }
