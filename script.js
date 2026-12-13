@@ -6,10 +6,20 @@ const textInput = document.getElementById("text-input");
 const canvas = document.getElementById("aurora-canvas");
 const ctx = canvas.getContext("2d");
 
+let isStarted = false;
+let animationId = null;
+const bgVideo = document.getElementById("bg-video");
+
 startBtn.addEventListener("click", () => {
   introScreen.classList.add("hidden");
   appScreen.classList.remove("hidden");
-  initAll();
+  if (bgVideo) bgVideo.pause();
+
+  if (!isStarted) {
+    initAll();
+    isStarted = true;
+  }
+  startAnimation();
 });
 
 const runesMap = {
@@ -76,6 +86,13 @@ let farMountains = [];
 let midMountains = [];
 let closeMountains = [];
 let time = 0;
+let colorMix = 0;
+let goalColorMix = 0;
+
+function tint(blue, green, t, alpha) {
+  const c = blue.map((v, i) => Math.round(v + (green[i] - v) * t));
+  return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${alpha})`;
+}
 
 newFjordBtn.addEventListener("click", generateFjord);
 
@@ -126,32 +143,33 @@ function makeMountains(width, horizon, maxHeight, roughness, fjordPosition) {
 function drawAurora(horizon, isReflection = false) {
   ctx.save();
   ctx.globalCompositeOperation = "lighter";
-  ctx.filter = isReflection ? "blur(22px)" : "blur(24px)";
+  ctx.filter = isReflection ? "blur(6px)" : "blur(8px)";
 
+  const t = colorMix;
   const curtains = [
     {
-      colorTop: "rgba(16, 185, 129, 0)",
-      colorMid: "rgba(16, 185, 129, 0.45)",
-      colorBot: "rgba(52, 211, 153, 0.15)",
-      height: 220,
+      blue: [37, 99, 235],
+      green: [30, 255, 110],
+      alpha: 0.5,
+      height: 200,
       freq: 0.0035,
       speed: 0.9,
       offset: 0,
     },
     {
-      colorTop: "rgba(139, 92, 246, 0)",
-      colorMid: "rgba(168, 85, 247, 0.35)",
-      colorBot: "rgba(6, 182, 212, 0.12)",
-      height: 260,
+      blue: [56, 189, 248],
+      green: [120, 255, 80],
+      alpha: 0.4,
+      height: 230,
       freq: 0.0045,
       speed: -0.6,
       offset: 2,
     },
     {
-      colorTop: "rgba(52, 211, 153, 0)",
-      colorMid: "rgba(110, 231, 183, 0.32)",
-      colorBot: "rgba(16, 185, 129, 0.05)",
-      height: 180,
+      blue: [96, 165, 250],
+      green: [60, 255, 170],
+      alpha: 0.35,
+      height: 170,
       freq: 0.0025,
       speed: 1.2,
       offset: 4,
@@ -205,9 +223,11 @@ function drawAurora(horizon, isReflection = false) {
       0,
       isReflection ? canvas.height : horizon * 0.65,
     );
-    grad.addColorStop(0, c.colorTop);
-    grad.addColorStop(0.5, c.colorMid);
-    grad.addColorStop(1, c.colorBot);
+
+    const a = Math.min(1, c.alpha * (1 + t * 0.5));
+    grad.addColorStop(0, tint(c.blue, c.green, t, 0));
+    grad.addColorStop(0.5, tint(c.blue, c.green, t, a));
+    grad.addColorStop(1, tint(c.blue, c.green, t, a * 0.8));
 
     ctx.fillStyle = grad;
     ctx.fill();
@@ -222,8 +242,8 @@ function drawAurora(horizon, isReflection = false) {
       cursorY,
       200,
     );
-    cursorGlow.addColorStop(0, "rgba(110, 231, 183, 0.35)");
-    cursorGlow.addColorStop(0.5, "rgba(168, 85, 247, 0.12)");
+    cursorGlow.addColorStop(0, tint([125, 211, 252], [80, 255, 140], t, 0.35));
+    cursorGlow.addColorStop(0.5, tint([96, 165, 250], [60, 255, 120], t, 0.12));
     cursorGlow.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = cursorGlow;
     ctx.fillRect(0, 0, canvas.width, horizon);
@@ -263,6 +283,22 @@ function drawRunes(horizon) {
   const charWidth = Math.min(44, (canvas.width * 0.8) / letters.length);
   const startX = canvas.width / 2 - ((letters.length - 1) * charWidth) / 2;
 
+  ctx.save();
+  ctx.filter = "blur(30px)";
+  ctx.fillStyle = "rgba(2, 8, 20, 0.55)";
+  ctx.beginPath();
+  ctx.ellipse(
+    canvas.width / 2,
+    horizon * 0.34 + 15,
+    letters.length * charWidth * 0.5 + 60,
+    65,
+    0,
+    0,
+    Math.PI * 2,
+  );
+  ctx.fill();
+  ctx.restore();
+
   letters.forEach((rune, i) => {
     const x = startX + i * charWidth;
     const floatY = Math.sin(time * 2.5 + i * 0.6) * 8;
@@ -275,15 +311,15 @@ function drawRunes(horizon) {
     const size = 40 + Math.sin(time * 3 + i) * 3 + cursorBoost * 15;
 
     ctx.font = `bold ${Math.round(size)}px serif`;
-    ctx.shadowColor = cursorBoost > 0.2 ? "#c084fc" : "#10b981";
+    ctx.shadowColor = cursorBoost > 0.2 ? "#c084fc" : "#048a5d";
     ctx.shadowBlur = 18 + cursorBoost * 28;
     ctx.fillStyle = `rgba(200, 250, 229, ${0.88 + cursorBoost * 0.12})`;
     ctx.fillText(rune, x, y);
   });
 
-  ctx.font = "14px sans-serif";
+  ctx.font = "italic 24px 'Cormorant Garamond', serif";
   ctx.shadowBlur = 0;
-  ctx.fillStyle = "rgba(97, 103, 110, 0.75)";
+  ctx.fillStyle = "rgb(92, 96, 100)";
   ctx.fillText(`"${input}"`, canvas.width / 2, horizon * 0.34 + 44);
   ctx.restore();
 }
@@ -292,77 +328,93 @@ function initAll() {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   generateFjord();
+}
 
-  function animate() {
-    time += 0.018;
-    cursorX += (goalCursorX - cursorX) * 0.08;
-    cursorY += (goalCursorY - cursorY) * 0.08;
-    cursorSpeed *= 0.92;
+function animate() {
+  animationId = requestAnimationFrame(animate);
+  time += 0.018;
+  cursorX += (goalCursorX - cursorX) * 0.08;
+  cursorY += (goalCursorY - cursorY) * 0.08;
+  cursorSpeed *= 0.92;
+  colorMix += (goalColorMix - colorMix) * 0.08;
 
-    const horizon = canvas.height * 0.78;
+  const horizon = canvas.height * 0.78;
 
-    const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
-    skyGrad.addColorStop(0, "#02040a");
-    skyGrad.addColorStop(0.5, "#071529");
-    skyGrad.addColorStop(1, "#0e2942");
-    ctx.fillStyle = skyGrad;
-    ctx.fillRect(0, 0, canvas.width, horizon);
+  const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+  skyGrad.addColorStop(0, "#02040a");
+  skyGrad.addColorStop(0.5, "#071529");
+  skyGrad.addColorStop(1, "#0e2942");
+  ctx.fillStyle = skyGrad;
+  ctx.fillRect(0, 0, canvas.width, horizon);
 
-    stars.forEach((s) => {
-      const brightness = 0.4 + Math.sin(time * 2 + s.blynk) * 0.4;
-      ctx.fillStyle = `rgba(255, 255, 255, ${brightness})`;
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-      ctx.fill();
-    });
+  stars.forEach((s) => {
+    const brightness = 0.4 + Math.sin(time * 2 + s.blynk) * 0.4;
+    ctx.fillStyle = `rgba(255, 255, 255, ${brightness})`;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+    ctx.fill();
+  });
 
-    drawAurora(horizon, false);
+  drawAurora(horizon, false);
 
-    drawMountainLayer(farMountains, horizon, "#0d2238", "#071322");
-    drawMountainLayer(midMountains, horizon, "#071322", "#030912");
-    drawMountainLayer(closeMountains, horizon, "#030811", "#010308");
+  drawMountainLayer(farMountains, horizon, "#0d2238", "#071322");
+  drawMountainLayer(midMountains, horizon, "#071322", "#030912");
+  drawMountainLayer(closeMountains, horizon, "#030811", "#010308");
 
-    const waterGrad = ctx.createLinearGradient(0, horizon, 0, canvas.height);
-    waterGrad.addColorStop(0, "#040e1c");
-    waterGrad.addColorStop(1, "#010206");
-    ctx.fillStyle = waterGrad;
-    ctx.fillRect(0, horizon, canvas.width, canvas.height - horizon);
+  const waterGrad = ctx.createLinearGradient(0, horizon, 0, canvas.height);
+  waterGrad.addColorStop(0, "#040e1c");
+  waterGrad.addColorStop(1, "#010206");
+  ctx.fillStyle = waterGrad;
+  ctx.fillRect(0, horizon, canvas.width, canvas.height - horizon);
 
-    ctx.save();
-    ctx.filter = "blur(12px)";
-    const mist = ctx.createLinearGradient(0, horizon - 70, 0, horizon + 25);
-    mist.addColorStop(0, "rgba(14, 41, 66, 0)");
-    mist.addColorStop(0.65, "rgba(16, 185, 129, 0.14)");
-    mist.addColorStop(1, "rgba(4, 14, 28, 0)");
-    ctx.fillStyle = mist;
-    ctx.fillRect(-20, horizon - 70, canvas.width + 40, 95);
-    ctx.restore();
+  ctx.save();
+  ctx.filter = "blur(12px)";
+  const mist = ctx.createLinearGradient(0, horizon - 70, 0, horizon + 25);
+  mist.addColorStop(0, "rgba(14, 41, 66, 0)");
+  mist.addColorStop(0.65, tint([37, 99, 235], [30, 255, 110], colorMix, 0.14));
+  mist.addColorStop(1, "rgba(4, 14, 28, 0)");
+  ctx.fillStyle = mist;
+  ctx.fillRect(-20, horizon - 70, canvas.width + 40, 95);
+  ctx.restore();
 
-    drawAurora(horizon, true);
+  drawAurora(horizon, true);
 
-    ctx.save();
-    for (let y = horizon + 4; y < canvas.height; y += 7) {
-      const depth = (y - horizon) / (canvas.height - horizon);
-      const waveOffset = Math.sin(y * 0.25 + time * 2.5) * (12 * depth);
+  ctx.save();
+  for (let y = horizon + 4; y < canvas.height; y += 7) {
+    const depth = (y - horizon) / (canvas.height - horizon);
+    const waveOffset = Math.sin(y * 0.25 + time * 2.5) * (12 * depth);
 
-      ctx.strokeStyle = `rgba(110, 231, 183, ${0.03 + depth * 0.05})`;
-      ctx.lineWidth = 0.3 + depth * 1;
+    ctx.strokeStyle = tint(
+      [147, 197, 253],
+      [120, 255, 160],
+      colorMix,
+      0.03 + depth * 0.05,
+    );
+    ctx.lineWidth = 0.3 + depth * 1;
 
-      ctx.beginPath();
-      for (let x = 0; x < canvas.width; x += 90) {
-        const startX = x + waveOffset + Math.sin(y + x) * 20;
-        const rippleLength = 35 + depth * 45;
-        ctx.moveTo(startX, y);
-        ctx.lineTo(startX + rippleLength, y);
-      }
-      ctx.stroke();
+    ctx.beginPath();
+    for (let x = 0; x < canvas.width; x += 90) {
+      const startX = x + waveOffset + Math.sin(y + x) * 20;
+      const rippleLength = 35 + depth * 45;
+      ctx.moveTo(startX, y);
+      ctx.lineTo(startX + rippleLength, y);
     }
-    ctx.restore();
-
-    drawRunes(horizon);
-    requestAnimationFrame(animate);
+    ctx.stroke();
   }
-  animate();
+  ctx.restore();
+
+  drawRunes(horizon);
+}
+
+function startAnimation() {
+  if (animationId === null) animate();
+}
+
+function stopAnimation() {
+  if (animationId !== null) {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+  }
 }
 
 document.querySelectorAll(".fact").forEach((box) => {
@@ -375,4 +427,43 @@ document.querySelectorAll(".fact").forEach((box) => {
     index = (index + 1) % facts.length;
     textElement.textContent = facts[index];
   });
+});
+
+const backBtn = document.getElementById("back-btn");
+
+backBtn.addEventListener("click", () => {
+  stopAnimation();
+  appScreen.classList.add("hidden");
+  introScreen.classList.remove("hidden");
+  if (bgVideo) bgVideo.play();
+  startBtn.textContent = "Continue Journey";
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (appScreen.classList.contains("hidden")) return;
+  document.hidden ? stopAnimation() : startAnimation();
+});
+
+const slider = document.getElementById("color-slider");
+const thumb = document.getElementById("slider-thumb");
+
+function setSlider(clientY) {
+  const rect = slider.getBoundingClientRect();
+  const pos = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+  thumb.style.top = `calc(${pos} * (100% - 28px) + 14px)`;
+  goalColorMix = pos;
+}
+
+slider.addEventListener("pointerdown", (e) => {
+  slider.setPointerCapture(e.pointerId);
+  slider.classList.add("dragging");
+  setSlider(e.clientY);
+});
+
+slider.addEventListener("pointermove", (e) => {
+  if (slider.hasPointerCapture(e.pointerId)) setSlider(e.clientY);
+});
+
+slider.addEventListener("pointerup", () => {
+  slider.classList.remove("dragging");
 });

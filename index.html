@@ -4,12 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
     <title>Aurora Runes</title>
   </head>
   <body>
     <div id="intro-screen" class="screen">
       <video autoplay muted loop playsinline id="bg-video">
-        <source src="aurora-bg.mp4" type="video/mp4">
+        <source src="aurora-bg.mp4" type="video/mp4" />
       </video>
       <header id="header">
         <div class="circle">
@@ -116,8 +122,15 @@
           maxlength="28"
         />
       </div>
+      <button id="back-btn">🏠︎</button>
       <button id="new-fjord-btn">Generate New Fjord</button>
+      <div id="color-slider">
+        <div id="slider-thumb"></div>
+      </div>
     </div>
+    <footer id="credits">
+      © 2026 Aurora Runes · Noé Ballieu
+    </footer>
     <script src="script.js"></script>
   </body>
 </html>

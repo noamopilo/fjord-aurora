@@ -2,18 +2,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
 }
 
 body {
@@ -46,7 +35,7 @@ body {
 
 .ui-balk {
   position: absolute;
-  bottom: 25px;
+  bottom: 40px;
   left: 50%;
   z-index: 2;
   transform: translateX(-50%);
@@ -54,7 +43,7 @@ body {
 
 #new-fjord-btn {
   position: fixed;
-  bottom: 25px;
+  bottom: 40px;
   right: 80px;
   z-index: 2;
 }
@@ -96,7 +85,7 @@ button {
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  padding: 12px 20px;
+  padding: 10px 20px;
   font-weight: 600;
   border-radius: 23px;
   cursor: pointer;
@@ -166,7 +155,7 @@ hr {
 }
 
 #header > p {
-  font-size: 0.95rem;
+  font-size: 1.5rem;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -174,10 +163,10 @@ hr {
 #start-btn {
   padding: 15px 30px;
   border-radius: 23px;
-  background: rgba(88, 221, 172, 0.85);
+  background: rgba(34, 240, 164, 0.692);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(110, 231, 183, 0.6);
-  color: #328a67;
+  color: #136343;
   font-size: 0.9rem;
   font-weight: bold;
   text-transform: uppercase;
@@ -316,4 +305,89 @@ hr {
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   flex-shrink: 0;
+}
+
+#back-btn {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  z-index: 2;
+}
+
+#header h1,
+.modal h2,
+button,
+.nav a,
+h3 {
+  font-family: "Cinzel", Georgia, serif;
+  letter-spacing: 0.08rem;
+}
+
+#header h1 {
+  font-size: 2.6rem;
+  letter-spacing: 0.15rem;
+}
+
+body {
+  font-size: 1.15rem;
+}
+
+#color-slider {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 25px;
+  height: 220px;
+  border-radius: 25px;
+  cursor: pointer;
+  touch-action: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(2, 116, 255, 0.767),
+    rgba(0, 255, 162, 0.767)
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+#slider-thumb {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 45%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.226);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.23);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -5px 8px rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+#color-slider.dragging #slider-thumb {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+#credits {
+  position: fixed;
+  bottom: 9px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.5);
+  z-index: 2;
+  pointer-events: none;
 }
