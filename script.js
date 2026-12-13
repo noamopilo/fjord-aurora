@@ -467,3 +467,48 @@ slider.addEventListener("pointermove", (e) => {
 slider.addEventListener("pointerup", () => {
   slider.classList.remove("dragging");
 });
+
+const bgAudio = document.getElementById("bg-audio");
+const muteBtn = document.getElementById("mute-btn");
+const muteIcon = document.getElementById("mute-icon");
+
+muteIcon.src = "volume-mute.svg"
+
+window.addEventListener("click", (e) => {
+  if (e.target === muteBtn || muteBtn.contains(e.target)) return;
+  if (bgAudio.paused) {
+    bgAudio.play();
+    muteIcon.src = "volume.svg";
+  }
+}, { once: true });
+
+muteBtn.addEventListener("click", () => {
+  if (bgAudio.paused) {
+    bgAudio.play();
+    muteIcon.src = "volume.svg";
+  } else {
+    bgAudio.pause();
+    muteIcon.src = "volume-mute.svg";
+  }
+});
+
+const shareBtn = document.getElementById("share-btn");
+
+shareBtn.addEventListener("click", () => {
+  const msg = textInput.value.trim();
+  const url = `${window.location.origin}${window.location.pathname}?msg=${encodeURIComponent(msg)}`;
+  navigator.clipboard.writeText(url);
+});
+
+
+window.addEventListener("load", () => {
+  const params = new URLSearchParams(window.location.search);
+  const sharedMsg = params.get("msg");
+
+  if (sharedMsg) {
+    textInput.value = sharedMsg;
+    setTimeout(() => {
+      startBtn.click();
+    }, 100);
+  }
+});

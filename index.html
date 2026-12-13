@@ -13,6 +13,10 @@
     <title>Aurora Runes</title>
   </head>
   <body>
+    <audio id="bg-audio" loop src="bg-sound.mp3"></audio>
+    <button id="mute-btn">
+      <img id="mute-icon" src="volume-mute.svg" alt="Mute">
+    </button>
     <div id="intro-screen" class="screen">
       <video autoplay muted loop playsinline id="bg-video">
         <source src="aurora-bg.mp4" type="video/mp4" />
@@ -120,7 +124,11 @@
           id="text-input"
           placeholder="Type your message..."
           maxlength="28"
-        />
+        /> <button id="share-btn">🔗</button>
+        <div class="info-wrap">
+          <span class="info-icon">ⓘ</span>
+          <span class="tooltip">Copy a link with your runes to send to a friend.</span>
+        </div>
       </div>
       <button id="back-btn">🏠︎</button>
       <button id="new-fjord-btn">Generate New Fjord</button>
